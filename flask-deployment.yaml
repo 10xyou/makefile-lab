@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: flaskpod
+  template:
+    metadata:
+      labels:
+        app: flaskpod
+    spec:
+      containers:
+        - name: flask-container
+          image: flask-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
